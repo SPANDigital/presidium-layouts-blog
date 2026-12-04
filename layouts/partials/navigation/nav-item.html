@@ -1,7 +1,8 @@
 {{ $minLeftNavMenuItems := site.Params.minLeftNavMenuItems }}
 {{ $maxLeftNavMenuItems := site.Params.maxLeftNavMenuItems }}
 {{ $ttlDays := site.Params.articleTTLDays }}
-{{ $ttlHours := mul $ttlDays 24 }}
+{{/* Match time.Duration.Hours' float64 type; Hugo's mixed float/uint comparison rejects recent articles. */}}
+{{ $ttlHours := float (mul $ttlDays 24) }}
 
 {{ $childLevel := add .Level 1 }}
 {{ $slugifyUrl := and .SlugifyUrl }}
